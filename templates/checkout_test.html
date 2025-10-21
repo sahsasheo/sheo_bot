@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестовая оплата</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 50px 40px;
+            max-width: 550px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 32px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .test-badge {
+            background: #ffd700;
+            color: #333;
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 auto 25px;
+            display: block;
+            width: fit-content;
+        }
+        .price {
+            color: #20c997;
+            font-size: 42px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        input {
+            padding: 16px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        input:focus {
+            outline: none;
+            border-color: #20c997;
+            box-shadow: 0 0 0 3px rgba(32, 201, 151, 0.1);
+        }
+        input::placeholder {
+            color: #aaa;
+        }
+        button {
+            background: linear-gradient(135deg, #a8edea 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(32, 201, 151, 0.3);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .footer-note {
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+            margin-top: 30px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Тестовая оплата</h1>
+        <div class="test-badge">🧪 ТЕСТОВЫЙ РЕЖИМ</div>
+        <p class="price">100₽</p>
+        
+        <form action="/payment/test" method="POST">
+            <div class="form-group">
+                <label for="email">Ваш email для доступа к группе:</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="promo_code">Промокод (если есть):</label>
+                <input type="text" id="promo_code" name="promo_code" placeholder="Протестируйте промокоды">
+            </div>
+            
+            <button type="submit">🧪 Тестовая оплата</button>
+        </form>
+        
+        <p class="footer-note">Тестовый платёж для проверки системы подписок</p>
+    </div>
+</body>
+</html>

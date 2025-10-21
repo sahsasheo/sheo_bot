@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление подписки — Шэо-праздники</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 { color: #333; margin-bottom: 10px; }
+        .price { 
+            color: #667eea; 
+            font-size: 32px; 
+            font-weight: bold; 
+            margin-bottom: 30px;
+        }
+        .price.discounted {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .new-price {
+            color: #4CAF50;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        label { display: block; margin-bottom: 8px; color: #666; font-weight: 500; }
+        input[type="email"], input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+        }
+        input[type="email"]:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover { transform: translateY(-2px); }
+        .info { color: #999; font-size: 14px; margin-top: 20px; text-align: center; }
+        .promo-hint {
+            color: #4CAF50;
+            font-size: 12px;
+            margin-top: -15px;
+            margin-bottom: 20px;
+        }
+        .promo-badge {
+            background: #4CAF50;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Шэо-праздники</h1>
+        <div class="price">1,690₽ / месяц</div>
+        
+        <form action="/payment/yookassa/month" method="POST">
+            <label for="email">Ваш email для доступа к группе:</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+            
+            <label for="promo_code">Промокод (если есть):</label>
+            <input type="text" id="promo_code" name="promo_code" placeholder="Например: EARLY2024">
+            <div class="promo-hint">Для первых участников действует специальная скидка!</div>
+            
+            <button type="submit">💳 Перейти к оплате</button>
+        </form>
+        
+        <p class="info">После оплаты вы получите письмо со ссылкой на закрытую Telegram-группу</p>
+    </div>
+</body>
+</html>
